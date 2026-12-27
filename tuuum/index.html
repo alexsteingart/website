@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuuum walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1b1b1b,#eee);--soft:light-dark(#6b6b6b,#a8a8a8);--line:light-dark(#e5e5e5,#2c2c2c);--panel:light-dark(#f4f4f4,#1c1c1c);--red:#f03232}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Jost,"Futura","Century Gothic",sans-serif;font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:24px;font-weight:400}
+p{margin:.7em 0 0;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mark{display:block;width:auto;height:84px}
+.mark.dk{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mark.lt{display:none}:root:not([data-theme=light]) .mark.dk{display:block}}
+:root[data-theme=dark] .mark.lt{display:none}:root[data-theme=dark] .mark.dk{display:block}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{margin-top:28px}
+.lede{font-size:19px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
+.facts div{background:var(--panel);border-radius:10px;padding:24px 22px}
+.facts b{display:block;font:300 clamp(30px,3.6vw,42px)/1 Jost,sans-serif;color:var(--red)}
+.facts span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+
+/* Browser frame */
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 18px 40px -24px rgb(0 0 0/.35)}
+.bar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.bar code{margin-left:8px;font:13px/1 system-ui,sans-serif;color:var(--soft);background:var(--bg);border-radius:5px;padding:6px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view{aspect-ratio:1440/900;overflow-y:auto;background:#fff;overscroll-behavior:contain}
+.view:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+
+/* Sections */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+.scroll{overflow-x:auto}
+.chapter{border-top:1px solid var(--line)}
+.chapter>.wrap>h2{margin-bottom:8px}
+.chapter>.wrap>p{color:var(--soft)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3.5vw,48px);align-items:start;margin-top:clamp(36px,5vw,64px)}
+.step .txt{position:sticky;top:88px}
+.step h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--red);vertical-align:middle;margin-right:10px}
+.step p{font-size:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:36px}
+.phone{border:1px solid var(--line);border-radius:28px;padding:10px;background:var(--panel)}
+.phone .view{border-radius:20px;aspect-ratio:390/760}
+.phone h3{font-size:19px;margin:14px 6px 4px}
+.phone p{font-size:15px;margin:0 6px 6px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer p{max-width:80ch}
+
+@media(max-width:820px){
+  .hero,.step{grid-template-columns:minmax(0,1fr)}
+  .step .txt{position:static}
+  .phones{grid-template-columns:minmax(0,1fr);max-width:360px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <img class="mark lt" src="img/logo.png" width="217" height="240" alt="Tuuum">
+      <img class="mark dk" src="img/logo-dark.png" width="217" height="240" alt="">
+      <h1>Tuuum, an invite-only marketplace for original art</h1>
+      <p class="lede">Artists joined only by invitation, earned commissions on the sales of artists they brought in, and kept a 5% royalty every time a collector resold their work. This is a walkthrough of the site as it ran.</p>
+    </div>
+    <div class="win" aria-label="Tuuum home page">
+      <div class="bar"><i></i><i></i><i></i><code>tuuum.com</code></div>
+      <div class="view" tabindex="0"><img src="img/01-home.jpg" width="1440" height="2813" alt="Tuuum home page with the Destination Europe slider and a grid of featured artwork"></div>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><b>Invite</b><span>only, for artists, through connectors and fellow artists</span></div>
+    <div><b>6·3·2·1%</b><span>commission to the four artists up the invitation chain</span></div>
+    <div><b>5%</b><span>perpetual royalty to the artist on every resale</span></div>
+    <div><b>$5,000</b><span>price ceiling for original work in the primary market</span></div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll" id="toc"></div></nav>
+
+<main id="chapters"></main>
+
+<section class="band chapter" id="mobile">
+  <div class="wrap">
+    <h2>On a phone</h2>
+    <p>The same templates switch to a single column with a menu button below tablet widths.</p>
+    <div class="phones" id="phones"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Built with Python 2.7, Django 1.5, MySQL, django-shop and Stripe. Screenshots taken in December 2026 from the original code, run unchanged in a local container against the site’s final database (June 2023) and its uploaded media. Collectors’ names, email addresses and other personal details are blurred or masked.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const chapters = [
+    { id: 'discover', title: 'Discovering art', intro: 'Collectors browse a curated home page, a filterable shop, and every artist’s portfolio.', steps: [
+      ['02-shop-art', '/artwork/search/', 1440, 2677, 'Shop art', 'The full catalogue with filters down the left for price, medium, artist, subject, orientation, size, colour and artist location, plus sorting and paging.'],
+      ['03-artwork', '/928/eclectic-girl/', 1440, 2510, 'Artwork page', 'Eclectic Girl by Lina Migic. Title, year, medium, the artist’s description and size in centimetres and inches, price, views and likes. Collectors can buy, like or add the piece to a virtual collection, or preview it in a room. Below: more by the artist, and who collected and liked it.'],
+      ['04-artists', '/artistbrowse/', 1440, 1957, 'Artists', 'Every artist with a profile photo, name and city, searchable and sortable.'],
+      ['05-artist-profile', '/lina', 1440, 1510, 'Artist profile', 'Views and followers, a follow button, the artist’s city and website, and tabs for their portfolio, community and the people they follow.'],
+      ['06-collectors', '/buyerbrowse/', 1440, 1275, 'Collectors', 'Collectors had public profiles too: the site was meant to be a meeting place as much as a shop.'],
+    ]},
+    { id: 'how', title: 'How it works', intro: 'Two illustrated explainers, one for each side of the market.', steps: [
+      ['07-how-it-works', '/howitworks/', 1440, 5694, 'For collectors', 'Virtual collections, the secondary market for reselling work, the $5,000 ceiling on primary sales, a 10-day return window and a certificate of authenticity with every piece.'],
+      ['08-how-it-works-artists', '/howitworks_artists/', 1440, 8898, 'For artists', 'Invitation-only membership, the four-level referral commission, upload slots that grow with each sale, and the rule that at least three listed works stay under $1,000.'],
+      ['09-about', '/about/', 1440, 1158, 'About', 'The pitch: a transparent, user-driven art market where artists set their own prices and art connectors hand-pick who joins.'],
+    ]},
+    { id: 'buy', title: 'Joining and buying', intro: 'Collectors register openly; checkout requires an account.', steps: [
+      ['10-join', '/signup', 1440, 1159, 'Collector registration', 'Email, username, name and password, with terms to accept. Artists used a separate, invitation-only path.'],
+      ['11-sign-in', '/accounts/login/', 1440, 900, 'Sign in', 'Buying asks visitors to sign in or register first.'],
+      ['12-cart', '/store/cart/', 1440, 1166, 'Cart', 'The cart, with a gift option, a discount code field and the running total.'],
+      ['13-checkout', '/store/checkout/', 1440, 1293, 'Shipping and billing', 'Shipping and billing addresses, before shipping options, confirmation and Stripe payment.'],
+    ]},
+    { id: 'admin', title: 'Behind the scenes', intro: 'The team ran the marketplace from a customised Django admin.', steps: [
+      ['20-admin', '/admin/', 1440, 1190, 'Tuuum admin', 'Artists, artworks, collectors, referrals, orders, secondary-market offers and discount codes in one branded admin.'],
+      ['21-admin-artworks', '/admin/main/artwork/', 1440, 900, 'Artwork list', 'Every listed artwork with its artist and status, for moderation.'],
+    ]},
+  ];
+  const phones = [
+    ['30-mobile-home', 'Home', 'Slider and featured artwork in two columns.'],
+    ['31-mobile-artwork', 'Artwork', 'Details and actions stacked under the image.'],
+    ['32-mobile-artist', 'Artist', 'Profile, stats and follow button up top.'],
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const win = ([img, url, w, h, title]) => `
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><code>tuuum.com${esc(url)}</code></div>
+      <div class="view" tabindex="0" aria-label="${esc(title)}, scroll to see the whole page">
+        <img src="img/${img}.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(title)} page">
+      </div>
+    </div>`;
+
+  document.getElementById('toc').innerHTML =
+    chapters.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join('') + '<a href="#mobile">On a phone</a>';
+
+  document.getElementById('chapters').innerHTML = chapters.map(c => `
+    <section class="band chapter" id="${c.id}">
+      <div class="wrap">
+        <h2>${esc(c.title)}</h2>
+        <p>${esc(c.intro)}</p>
+        ${c.steps.map(s => `
+          <div class="step">
+            <div class="txt"><h3>${esc(s[4])}</h3><p>${esc(s[5])}</p></div>
+            ${win(s)}
+          </div>`).join('')}
+      </div>
+    </section>`).join('');
+
+  document.getElementById('phones').innerHTML = phones.map(([img, title, note]) => `
+    <figure class="phone" style="margin:0">
+      <div class="view" tabindex="0" aria-label="${esc(title)} on a phone, scroll to see more">
+        <img src="img/${img}.jpg" width="780" loading="lazy" alt="${esc(title)} page on a phone">
+      </div>
+      <h3>${esc(title)}</h3><p>${esc(note)}</p>
+    </figure>`).join('');
+}
+</script>
+</body>
+</html>
